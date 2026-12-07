@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Savoiré AI v2.1 — Logo Lockup & Brand Sheet</title>
+<style>
+  :root{
+    --bg:#05070f;
+    --panel:#0b1020;
+    --ink:#e9eefc;
+    --muted:#8a94b2;
+    --gold:#d9b25e;
+    --gold-deep:#a8842f;
+    --blue:#3b82f6;
+    --blue-hi:#7cb2ff;
+    --cyan:#22d3ee;
+    --line:rgba(255,255,255,.09);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 600px at 15% -10%, rgba(59,130,246,.16), transparent 60%),
+      radial-gradient(800px 500px at 100% 0%, rgba(217,178,94,.10), transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding:56px 22px 90px;
+  }
+  .wrap{max-width:1100px;margin:0 auto}
+
+  /* ── header ───────────────────────────────────────────── */
+  .doc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+  .doc-head h1{font-size:clamp(1.6rem,3.4vw,2.5rem);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+  .doc-head h1 em{
+    font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;
+    background:linear-gradient(100deg,var(--gold),#f4e2b0 40%,var(--blue-hi));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .doc-head p{color:var(--muted);font-size:.86rem;margin-top:10px;max-width:52ch;line-height:1.6}
+  .ver{
+    font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);
+    border:1px solid rgba(217,178,94,.34);border-radius:999px;padding:7px 14px;white-space:nowrap;
+    background:rgba(217,178,94,.07);
+  }
+
+  /* ── generic card ─────────────────────────────────────── */
+  .card{
+    background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+    border:1px solid var(--line);border-radius:20px;padding:30px;
+  }
+  .label{
+    font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+    display:flex;align-items:center;gap:9px;margin-bottom:22px;
+  }
+  .label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+
+  /* ── primary lockup ───────────────────────────────────── */
+  .hero-lockup{display:flex;flex-direction:column;align-items:center;gap:26px;padding:52px 26px 46px;overflow:hidden;position:relative}
+  .hero-lockup::after{
+    content:"";position:absolute;inset:-40% -10% auto;height:340px;
+    background:radial-gradient(50% 50% at 50% 50%,rgba(59,130,246,.20),transparent 70%);
+    pointer-events:none;
+  }
+  .logo-row{display:flex;align-items:center;gap:20px;z-index:1}
+  .mark-box{
+    width:96px;height:96px;border-radius:26px;flex:none;display:grid;place-items:center;
+    background:linear-gradient(155deg,#111a33,#070b16);
+    border:1px solid rgba(217,178,94,.35);
+    box-shadow:0 18px 44px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.08), 0 0 0 4px rgba(217,178,94,.05);
+  }
+  .mark-box svg{width:66px;height:66px;display:block}
+  .wordmark{display:flex;flex-direction:column;gap:6px}
+  .word{
+    font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;
+    font-size:2.55rem;line-height:1;letter-spacing:.01em;
+    background:linear-gradient(100deg,#e8cd8d 0%,#fff4d4 35%,#c9a44f 65%,#e8cd8d 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .word .ai{
+    font-family:'Inter',sans-serif;font-style:normal;font-weight:800;font-size:1.5rem;
+    letter-spacing:-.02em;margin-left:8px;
+    background:linear-gradient(120deg,#7cb2ff,#22d3ee);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .ver-chip{
+    display:inline-flex;align-items:center;gap:6px;align-self:flex-start;
+    font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:#cfe0ff;background:rgba(59,130,246,.14);border:1px solid rgba(59,130,246,.4);
+    border-radius:999px;padding:4px 10px;
+  }
+  .ver-chip b{color:#fff}
+  .tagline{
+    font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);z-index:1;text-align:center;
+  }
+  .tagline b{color:var(--gold);font-weight:600}
+
+  /* ── grid of variants ─────────────────────────────────── */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:18px;margin-top:22px}
+  .var{display:flex;flex-direction:column;align-items:center;gap:16px;padding:28px 18px 22px;border-radius:16px;
+       background:rgba(255,255,255,.028);border:1px solid var(--line);min-height:168px;justify-content:center}
+  .var .cap{font-size:.63rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-align:center}
+  .var.dark-app{background:#fff;color:#0b1020}
+  .var.dark-app .cap{color:#5b6480}
+
+  /* small lockup */
+  .lock-sm{display:flex;align-items:center;gap:10px}
+  .lock-sm .mark{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+    background:linear-gradient(155deg,#111a33,#070b16);border:1px solid rgba(217,178,94,.35)}
+  .lock-sm .mark svg{width:26px;height:26px}
+  .lock-sm .t{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:1.35rem;
+    background:linear-gradient(100deg,#e8cd8d,#fff4d4 40%,#c9a44f);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lock-sm .t span{font-family:'Inter',sans-serif;font-style:normal;font-weight:800;font-size:.82rem;margin-left:4px;
+    background:linear-gradient(120deg,#7cb2ff,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* favicon size */
+  .fav-set{display:flex;align-items:flex-end;gap:18px}
+  .fav{display:grid;place-items:center;background:linear-gradient(155deg,#111a33,#070b16);
+       border:1px solid rgba(217,178,94,.3);border-radius:22%}
+  .fav svg{width:72%;height:72%}
+
+  /* ── palette ──────────────────────────────────────────── */
+  .palette{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:6px}
+  .sw{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .sw .chip{height:74px}
+  .sw .meta{padding:11px 13px}
+  .sw .nm{font-size:.78rem;font-weight:600}
+  .sw .hx{font-size:.68rem;color:var(--muted);font-family:ui-monospace,Menlo,monospace;margin-top:3px}
+
+  /* ── notes list ───────────────────────────────────────── */
+  .rules{display:grid;gap:12px;margin-top:6px}
+  .rule{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:.83rem;line-height:1.6;color:#c3cbe0}
+  .rule .ic{font-size:.9rem;text-align:center}
+  .rule b{color:#fff}
+  .rule.no .ic{color:#ff6b6b}
+  .rule.yes .ic{color:#3ddc97}
+
+  .foot{margin-top:44px;text-align:center;font-size:.72rem;color:#5f6885;line-height:1.8}
+  .foot b{color:var(--gold)}
+  .spacer{height:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="doc-head">
+    <div>
+      <h1>Savoiré AI <em>v2.1</em> — Brand Sheet</h1>
+      <p>The V2.0 artwork stays. V2.1 only fixes the weak spots: one recognisable mark, a clean wordmark, and a version chip you can swap every release.</p>
+    </div>
+    <div class="ver">Lockup · v2.1</div>
+  </div>
+
+  <!-- ══ PRIMARY LOCKUP ══ -->
+  <div class="card hero-lockup">
+    <div class="label" style="align-self:flex-start">Primary horizontal lockup</div>
+    <div class="logo-row">
+      <div class="mark-box">
+        <!-- SAVOIRÉ MARK: gold profile + signal dots + faceted blue crystal (simplified from V2.0 art) -->
+        <svg viewBox="0 0 100 100" role="img" aria-label="Savoiré AI mark">
+          <defs>
+            <linearGradient id="gold" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#8c6b22"/><stop offset=".42" stop-color="#e8cd8d"/>
+              <stop offset=".72" stop-color="#fff4d4"/><stop offset="1" stop-color="#c9a44f"/>
+            </linearGradient>
+            <linearGradient id="gemA" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#dff0ff"/><stop offset=".5" stop-color="#7cb2ff"/><stop offset="1" stop-color="#1e4fd6"/>
+            </linearGradient>
+            <linearGradient id="gemB" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#8fd4ff"/><stop offset="1" stop-color="#0f3fb8"/>
+            </linearGradient>
+          </defs>
+          <!-- face profile -->
+          <path d="M44 84c-2-10 1-14 1-22 0-7-5-9-5-16 0-11 8-19 19-19 8 0 14 4 17 10-4-1-8 0-11 3-4 4-4 9-3 13 1 5 0 9-4 13-4 4-9 5-9 9 0 4 4 5 9 4l9-2-4 12c-2 6-7 9-13 9" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+          <!-- circuit dots -->
+          <g fill="url(#gold)">
+            <circle cx="70" cy="35" r="4"/><circle cx="79" cy="47" r="3.4"/><circle cx="66" cy="22" r="2.6"/>
+          </g>
+          <!-- crystal cluster -->
+          <g>
+            <path d="M78 12l9 5-2 20-11 3-6-16z" fill="url(#gemA)" opacity=".95"/>
+            <path d="M87 17l10 4-1 17-11-1z" fill="url(#gemB)" opacity=".9"/>
+            <path d="M68 22l10 4 2 14-12-2z" fill="url(#gemA)" opacity=".8"/>
+          </g>
+        </svg>
+      </div>
+      <div class="wordmark">
+        <div class="word">Savoiré<span class="ai">AI</span></div>
+        <span class="ver-chip">VERSION <b>2.1</b></span>
+      </div>
+    </div>
+    <div class="tagline">Think less. <b>Know more.</b></div>
+  </div>
+
+  <!-- ══ VARIANTS ══ -->
+  <div class="spacer"></div>
+  <div class="card">
+    <div class="label">Lockup variants — where each one goes</div>
+    <div class="grid">
+
+      <div class="var">
+        <div class="lock-sm">
+          <div class="mark">
+            <svg viewBox="0 0 100 100"><path d="M44 84c-2-10 1-14 1-22 0-7-5-9-5-16 0-11 8-19 19-19 8 0 14 4 17 10-4-1-8 0-11 3-4 4-4 9-3 13 1 5 0 9-4 13-4 4-9 5-9 9 0 4 4 5 9 4l9-2-4 12c-2 6-7 9-13 9" fill="none" stroke="url(#gold)" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M78 12l9 5-2 20-11 3-6-16z" fill="#4b8bff"/></svg>
+          </div>
+          <div class="t">Savoiré<span>AI</span></div>
+        </div>
+        <div class="cap">Header / navbar · 32px tall</div>
+      </div>
+
+      <div class="var">
+        <div class="fav-set">
+          <div class="fav" style="width:64px;height:64px">
+            <svg viewBox="0 0 100 100"><path d="M44 84c-2-10 1-14 1-22 0-7-5-9-5-16 0-11 8-19 19-19 8 0 14 4 17 10-4-1-8 0-11 3-4 4-4 9-3 13 1 5 0 9-4 13-4 4-9 5-9 9 0 4 4 5 9 4l9-2-4 12c-2 6-7 9-13 9" fill="none" stroke="#e8cd8d" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M78 12l9 5-2 20-11 3-6-16z" fill="#4b8bff"/></svg>
+          </div>
+          <div class="fav" style="width:32px;height:32px;border-radius:7px">
+            <svg viewBox="0 0 100 100"><path d="M44 84c-2-10 1-14 1-22 0-7-5-9-5-16 0-11 8-19 19-19 8 0 14 4 17 10-4-1-8 0-11 3-4 4-4 9-3 13 1 5 0 9-4 13-4 4-9 5-9 9 0 4 4 5 9 4l9-2-4 12c-2 6-7 9-13 9" fill="none" stroke="#e8cd8d" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+        <div class="cap">Favicon / PWA icon · 512 · 192 · 32</div>
+      </div>
+
+      <div class="var dark-app">
+        <div class="lock-sm">
+          <div class="mark" style="background:#0b1020">
+            <svg viewBox="0 0 100 100"><path d="M44 84c-2-10 1-14 1-22 0-7-5-9-5-16 0-11 8-19 19-19 8 0 14 4 17 10-4-1-8 0-11 3-4 4-4 9-3 13 1 5 0 9-4 13-4 4-9 5-9 9 0 4 4 5 9 4l9-2-4 12c-2 6-7 9-13 9" fill="none" stroke="#a8842f" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M78 12l9 5-2 20-11 3-6-16z" fill="#1e4fd6"/></svg>
+          </div>
+          <div class="t" style="-webkit-text-fill-color:#0b1020;background:none;color:#0b1020">Savoiré<span style="background:none;-webkit-text-fill-color:#1e4fd6;color:#1e4fd6">AI</span></div>
+        </div>
+        <div class="cap">Light surfaces · PDF / invoice header</div>
+      </div>
+
+      <div class="var">
+        <div class="mark" style="width:78px;height:78px;border-radius:28%;display:grid;place-items:center;background:linear-gradient(155deg,#111a33,#070b16);border:1px solid rgba(217,178,94,.35)">
+          <svg viewBox="0 0 100 100"><path d="M44 84c-2-10 1-14 1-22 0-7-5-9-5-16 0-11 8-19 19-19 8 0 14 4 17 10-4-1-8 0-11 3-4 4-4 9-3 13 1 5 0 9-4 13-4 4-9 5-9 9 0 4 4 5 9 4l9-2-4 12c-2 6-7 9-13 9" fill="none" stroke="#e8cd8d" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M78 12l9 5-2 20-11 3-6-16z" fill="#4b8bff"/></svg>
+        </div>
+        <div class="cap">Social avatar / OG image tile</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PALETTE ══ -->
+  <div class="spacer"></div>
+  <div class="card">
+    <div class="label">V2.1 palette — locked from your V2.0 artwork</div>
+    <div class="palette">
+      <div class="sw"><div class="chip" style="background:linear-gradient(135deg,#a8842f,#e8cd8d 45%,#fff4d4)"></div><div class="meta"><div class="nm">Savoiré Gold</div><div class="hx">#D9B25E · #FFF4D4</div></div></div>
+      <div class="sw"><div class="chip" style="background:linear-gradient(135deg,#12307f,#3b82f6 55%,#8fd4ff)"></div><div class="meta"><div class="nm">Crystal Blue</div><div class="hx">#1E4FD6 · #7CB2FF</div></div></div>
+      <div class="sw"><div class="chip" style="background:linear-gradient(135deg,#22d3ee,#00d4ff)"></div><div class="meta"><div class="nm">Signal Cyan</div><div class="hx">#22D3EE (accents only)</div></div></div>
+      <div class="sw"><div class="chip" style="background:#05070f;border-bottom:1px solid rgba(255,255,255,.1)"></div><div class="meta"><div class="nm">Study Black</div><div class="hx">#05070F</div></div></div>
+      <div class="sw"><div class="chip" style="background:#0b1020"></div><div class="meta"><div class="nm">Panel Navy</div><div class="hx">#0B1020</div></div></div>
+      <div class="sw"><div class="chip" style="background:linear-gradient(135deg,#e9eefc,#8a94b2)"></div><div class="meta"><div class="nm">Text / Muted</div><div class="hx">#E9EEFC · #8A94B2</div></div></div>
+    </div>
+  </div>
+
+  <!-- ══ RULES ══ -->
+  <div class="spacer"></div>
+  <div class="card">
+    <div class="label">Brand rules for v2.1</div>
+    <div class="rules">
+      <div class="rule yes"><span class="ic">✓</span><span><b>Keep the V2.0 story.</b> Gold face = the human scholar. Blue crystal = AI knowledge. Signal dots = the link between them. Do not redraw this concept.</span></div>
+      <div class="rule no"><span class="ic">✕</span><span><b>Drop hyper-real chrome.</b> The 3D metal "S/T" reads as a gaming clan badge and disappears at 32px. Use the flat gold-stroke mark for small sizes.</span></div>
+      <div class="rule yes"><span class="ic">✓</span><span><b>Wordmark ≠ mark.</b> Type "Savoiré" in a serif italic (Cormorant Garamond / Instrument Serif, already loaded on your site) and "AI" in Inter 800 with the blue gradient. Never letter the logo by hand again.</span></div>
+      <div class="rule yes"><span class="ic">✓</span><span><b>One version chip.</b> Every release swaps only the chip — v2.1 → v2.2. It signals momentum without touching the logo.</span></div>
+      <div class="rule no"><span class="ic">✕</span><span><b>No gradients on text over photos.</b> Gold gradient text needs a solid dark plate behind it, minimum 4.5:1 contrast.</span></div>
+      <div class="rule yes"><span class="ic">✓</span><span><b>Minimum sizes.</b> Full lockup ≥ 120px wide. Mark alone ≥ 16px. Below that, favicon only.</span></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    Savoiré AI <b>v2.1</b> · Brand sheet built from the V2.0 source artwork<br>
+    Sooban Talha Technologies · soobantalhatech.xyz · “Think less. Know more.”
+  </div>
+
+</div>
+</body>
+</html>

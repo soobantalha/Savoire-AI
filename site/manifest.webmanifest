@@ -1,0 +1,22 @@
+{
+  "name": "Savoiré AI — Think less. Know more.",
+  "short_name": "Savoiré AI",
+  "description": "Turn any topic into study notes, flashcards, quizzes, summaries and mind maps.",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#05070f",
+  "theme_color": "#05070f",
+  "lang": "en",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "/clogo-64.png",  "sizes": "64x64",   "type": "image/png" },
+    { "src": "/clogo-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/clogo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/clogo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "New study material", "url": "/dashboard?new=1", "icons": [{ "src": "/clogo-192.png", "sizes": "192x192" }] }
+  ]
+}
