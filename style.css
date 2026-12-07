@@ -13759,4 +13759,649 @@ html[data-theme="golden"] body.sv-mobile-plan-status #mobilePlanStatus #tokenBar
   background:linear-gradient(90deg,#EC4899,#A855F7 58%,#F9A8D4);
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════════
+   SAVOIRÉ AI — v2.1 STYLES  (appended to style.css — no new files)
+   Sections: 1 tokens · 2 wizard chrome · 3 voice UI · 4 phone ergonomics
+             5 touch targets · 6 theme fixes · 7 ask bar · 8 phone polish
+             9 mic reachability · 10 narrow portrait
+   Built by Sooban Talha Technologies | soobantalhatech.xyz
+   ═══════════════════════════════════════════════════════════════════════════════ */
 
+/* ── 1 · TOKENS ─────────────────────────────────────────────────────────────── */
+:root {
+  --v21-cyan:   #22d3ee;
+  --v21-blue:   #1970ff;
+  --v21-violet: #a855f7;
+  --v21-gold:   #d4af37;
+  --v21-ink:    #eaf2ff;
+  --v21-dim:    rgba(234, 242, 255, .56);
+  --v21-line:   rgba(255, 255, 255, .10);
+  --v21-plate:  linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+  --v21-safe-b: env(safe-area-inset-bottom, 0px);
+  --v21-safe-l: env(safe-area-inset-left, 0px);
+  --v21-safe-r: env(safe-area-inset-right, 0px);
+}
+
+/* ── 2 · WIZARD CHROME ──────────────────────────────────────────────────────── */
+.v21-hidden { display: none !important; }
+
+#wizardModal.v21-wizard .modal {
+  background: radial-gradient(120% 90% at 50% -20%, rgba(34,211,238,.10), transparent 60%), #080d15 !important;
+  border: 1px solid rgba(34, 211, 238, .16) !important;
+  border-radius: 26px !important;
+  box-shadow: 0 40px 100px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.06) !important;
+  overflow: hidden !important;
+  display: flex; flex-direction: column;
+}
+
+/* upper rail ─ close + counter + segments */
+.v21-wiz-rail { flex: none; padding: 16px 18px 0; position: relative; z-index: 3; }
+.v21-wiz-rail-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.v21-wiz-brand {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-size: .74rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--v21-ink);
+}
+.v21-wiz-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--v21-cyan), var(--v21-blue));
+  box-shadow: 0 0 0 4px rgba(34,211,238,.14), 0 0 14px rgba(34,211,238,.7);
+}
+.v21-wiz-rail-right { display: flex; align-items: center; gap: 10px; }
+.v21-wiz-counter {
+  font-size: .68rem; font-weight: 700; color: var(--v21-dim);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.v21-wiz-x {
+  width: 38px; height: 38px; flex: none; display: grid; place-items: center;
+  border-radius: 12px; cursor: pointer;
+  background: rgba(255,255,255,.055); border: 1px solid var(--v21-line);
+  color: #fff; transition: background .18s, transform .18s;
+  -webkit-tap-highlight-color: transparent;
+}
+.v21-wiz-x:hover { background: rgba(255,255,255,.11); }
+.v21-wiz-x:active { transform: scale(.92); }
+.v21-wiz-x svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; }
+
+.v21-wiz-segs { display: flex; gap: 5px; margin-top: 14px; }
+.v21-wiz-segs i {
+  flex: 1 1 0; height: 4px; border-radius: 99px;
+  background: rgba(255,255,255,.10);
+  transition: background .3s ease, box-shadow .3s ease;
+}
+.v21-wiz-segs i.done { background: linear-gradient(90deg, var(--v21-cyan), var(--v21-blue)); opacity: .55; }
+.v21-wiz-segs i.on {
+  background: linear-gradient(90deg, var(--v21-cyan), var(--v21-blue));
+  box-shadow: 0 0 12px rgba(34,211,238,.6);
+}
+
+/* the wizard content now owns the scroll */
+#wizardModal.v21-wizard .modal-body,
+#wizardModal.v21-wizard #wizardContent { flex: 1 1 auto; min-height: 0; overflow: hidden; padding: 0 !important; }
+#wizardModal.v21-wizard .wiz-glass {
+  display: flex; flex-direction: column; height: 100%;
+  padding: 0 18px; background: none; border: 0; box-shadow: none;
+}
+#wizardModal.v21-wizard .wiz-dots { display: none; }         /* replaced by segments */
+#wizardModal.v21-wizard .wiz-caption {
+  flex: none; padding: 14px 2px 10px; margin: 0;
+  font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--v21-dim); font-weight: 700;
+}
+#wizardModal.v21-wizard #wizardBody,
+#wizardModal.v21-wizard .wizard-body {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px 2px 16px; scrollbar-width: thin;
+  scrollbar-color: rgba(34,211,238,.25) transparent;
+}
+#wizardModal.v21-wizard #wizardBody::-webkit-scrollbar { width: 5px; }
+#wizardModal.v21-wizard #wizardBody::-webkit-scrollbar-thumb { background: rgba(34,211,238,.3); border-radius: 99px; }
+
+/* footer: Back / Continue + quick generate */
+#wizardModal.v21-wizard .wizard-footer {
+  flex: none; display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px;
+  padding: 12px 0 calc(14px + var(--v21-safe-b)); margin: 0;
+  border-top: 1px solid rgba(255,255,255,.07);
+  background: linear-gradient(180deg, transparent, rgba(8,13,21,.92) 40%);
+}
+#wizardModal.v21-wizard .wizard-footer .v21-quick { grid-column: 1 / -1; }
+#wizardModal.v21-wizard .wizard-btn {
+  min-height: 50px; border-radius: 14px; font-size: .92rem; font-weight: 800;
+  letter-spacing: .01em; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: transform .16s, filter .16s, background .16s;
+}
+#wizardModal.v21-wizard .wizard-btn:active { transform: scale(.975); }
+#wizardModal.v21-wizard .wizard-btn-secondary {
+  background: rgba(255,255,255,.06); border: 1px solid var(--v21-line); color: #dbe6f7;
+}
+#wizardModal.v21-wizard .wizard-btn-secondary:disabled { opacity: .3; }
+#wizardModal.v21-wizard .wizard-btn-primary {
+  background: linear-gradient(135deg, var(--v21-cyan), var(--v21-blue));
+  border: 0; color: #fff;
+  box-shadow: 0 10px 26px rgba(25,112,255,.35), inset 0 1px 0 rgba(255,255,255,.25);
+}
+.v21-quick {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; border-radius: 13px; cursor: pointer;
+  background: rgba(34,211,238,.10); border: 1px dashed rgba(34,211,238,.4);
+  color: #bff2fb; font-size: .8rem; font-weight: 700;
+  transition: background .16s, transform .16s;
+}
+.v21-quick:hover { background: rgba(34,211,238,.17); }
+.v21-quick:active { transform: scale(.98); }
+.v21-quick span { font-size: .95rem; }
+
+/* summary strip */
+.v21-wiz-summary {
+  flex: none; display: flex; gap: 7px; overflow-x: auto; padding: 0 2px 12px;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.v21-wiz-summary::-webkit-scrollbar { display: none; }
+.v21-sum-chip {
+  flex: none; display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 12px; border-radius: 99px; cursor: pointer;
+  background: var(--v21-plate); border: 1px solid var(--v21-line);
+  color: #cfdcef; font-size: .74rem; font-weight: 650; white-space: nowrap;
+  text-transform: capitalize; transition: border-color .16s, background .16s;
+  -webkit-tap-highlight-color: transparent;
+}
+.v21-sum-chip:hover { border-color: rgba(34,211,238,.42); background: rgba(34,211,238,.1); }
+.v21-sum-chip .ic { color: var(--v21-cyan); font-size: .8rem; }
+
+/* step headings + tool cards polish */
+#wizardModal.v21-wizard .wizard-step-heading {
+  font-size: 1.02rem !important; font-weight: 800 !important;
+  margin: 0 0 14px !important; color: #fff; letter-spacing: -.01em;
+}
+#wizardModal.v21-wizard .wizard-tool-card {
+  border-radius: 16px; transition: transform .18s, border-color .18s, background .18s;
+  -webkit-tap-highlight-color: transparent;
+}
+#wizardModal.v21-wizard .wizard-tool-card:active { transform: scale(.985); }
+#wizardModal.v21-wizard .wizard-tool-card.selected {
+  border-color: var(--v21-cyan) !important;
+  background: linear-gradient(180deg, rgba(34,211,238,.16), rgba(12,20,32,.9)) !important;
+  box-shadow: 0 0 0 1px rgba(34,211,238,.4) inset, 0 14px 32px rgba(34,211,238,.14) !important;
+}
+
+/* ── 3 · VOICE UI ───────────────────────────────────────────────────────────── */
+.v21-field { position: relative; display: block; }
+
+/* the mic cluster floats at the field's bottom-right — thumb reachable */
+.v21-mic-cluster {
+  position: absolute; right: 10px; bottom: 12px;
+  display: flex; align-items: center; gap: 7px; z-index: 4;
+}
+.v21-lang-chip {
+  font-size: .6rem; font-weight: 800; letter-spacing: .1em;
+  color: #8fe8f7; background: rgba(34,211,238,.12);
+  border: 1px solid rgba(34,211,238,.32); border-radius: 8px;
+  padding: 4px 7px; order: -1;
+  pointer-events: none;
+}
+.v21-mic {
+  position: relative; width: 46px; height: 46px; flex: none;
+  display: grid; place-items: center; cursor: pointer;
+  border-radius: 50%; border: 1px solid rgba(34,211,238,.4);
+  background: linear-gradient(160deg, rgba(34,211,238,.16), rgba(25,112,255,.16));
+  color: #d8f6ff; -webkit-tap-highlight-color: transparent;
+  transition: transform .18s cubic-bezier(.34,1.56,.64,1), background .18s, border-color .18s;
+  box-shadow: 0 8px 22px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.14);
+}
+.v21-mic:active { transform: scale(.9); }
+.v21-mic svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; }
+.v21-mic .v21-stop-icon { display: none; }
+.v21-mic .v21-stop-icon rect { fill: currentColor; stroke: none; }
+.v21-mic-halo, html.sv-no-fa .v21-mic-bars { display: none; }
+
+/* listening state */
+.v21-field.is-listening .v21-mic {
+  background: linear-gradient(160deg, #ff4d6d, #c81e4a);
+  border-color: rgba(255,120,150,.75); color: #fff;
+}
+.v21-field.is-listening .v21-mic .v21-mic-icon { display: none; }
+.v21-field.is-listening .v21-mic .v21-stop-icon { display: block; }
+.v21-field.is-listening .v21-mic-halo {
+  display: block; position: absolute; inset: -6px; border-radius: 50%;
+  border: 2px solid rgba(255,90,120,.55); animation: v21-halo 1.6s ease-out infinite;
+}
+.v21-field.is-listening .v21-field textarea,
+.v21-field.is-listening textarea {
+  border-color: rgba(255,90,120,.45) !important;
+  box-shadow: 0 0 0 3px rgba(255,90,120,.12) !important;
+}
+.v21-field.is-listening .v21-mic-bars {
+  display: flex; align-items: center; justify-content: center; gap: 2.5px;
+  position: absolute; inset: 0;
+}
+.v21-field.is-listening .v21-mic-bars i {
+  width: 2.5px; border-radius: 99px; background: #fff;
+  animation: v21-bar 900ms ease-in-out infinite;
+}
+.v21-field.is-listening .v21-mic-bars i:nth-child(1) { height: 9px;  animation-delay: 0ms; }
+.v21-field.is-listening .v21-mic-bars i:nth-child(2) { height: 15px; animation-delay: 120ms; }
+.v21-field.is-listening .v21-mic-bars i:nth-child(3) { height: 12px; animation-delay: 240ms; }
+.v21-field.is-listening .v21-mic-bars i:nth-child(4) { height: 7px;  animation-delay: 360ms; }
+.v21-field.is-listening .v21-mic .v21-stop-icon { display: none; }
+
+@keyframes v21-halo {
+  0%   { transform: scale(.92); opacity: .85; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+@keyframes v21-bar {
+  0%, 100% { transform: scaleY(.45); }
+  50%      { transform: scaleY(1); }
+}
+
+/* keep typed text clear of the mic cluster */
+.v21-field textarea,
+.v21-field .wizard-topic-input, html.sv-no-fa .v21-field .mega-textarea { padding-bottom: 62px !important; padding-right: 76px !important; }
+
+/* per-field input flash while speaking */
+.v21-field.is-listening textarea { caret-color: #ff7d97; }
+
+@media (prefers-reduced-motion: reduce) {
+  .v21-field.is-listening .v21-mic-halo,
+  .v21-field.is-listening .v21-mic-bars i { animation: none !important; }
+  .v21-wiz-segs i, .v21-mic, .v21-quick, #wizardModal.v21-wizard .wizard-btn { transition: none !important; }
+}
+
+/* ── 4 · PHONE ERGONOMICS ───────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  #wizardModal.modal-overlay {
+    align-items: flex-end !important;
+    padding: 0 !important;
+    background: rgba(3, 6, 12, .72) !important;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  #wizardModal.v21-wizard .modal {
+    width: 100% !important; max-width: 100% !important;
+    height: 92dvh !important; max-height: 92dvh !important;
+    border-radius: 26px 26px 0 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-left: 0 !important; border-right: 0 !important; border-bottom: 0 !important;
+  }
+  .v21-wiz-rail { padding: calc(14px + env(safe-area-inset-top, 0px) * 0) 16px 0; }
+  #wizardModal.v21-wizard .wiz-glass { padding: 0 16px; }
+  #wizardModal.v21-wizard .wizard-tool-grid { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+  #wizardModal.v21-wizard .wizard-tool-card { padding: 14px 12px !important; min-height: 0 !important; }
+  #wizardModal.v21-wizard .wizard-tool-desc {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden; font-size: .72rem !important; line-height: 1.45 !important;
+  }
+  #wizardModal.v21-wizard .wizard-tool-card[data-tool="all"] { grid-column: 1 / -1 !important; }
+  .v21-mic { width: 50px; height: 50px; }
+  .v21-mic svg { width: 22px; height: 22px; }
+}
+
+@media (max-width: 420px) {
+  .v21-wiz-brand { font-size: .66rem; letter-spacing: .12em; }
+  .v21-wiz-counter { font-size: .62rem; }
+  #wizardModal.v21-wizard .wizard-btn { min-height: 48px; font-size: .86rem; }
+  #wizardModal.v21-wizard .wizard-footer { grid-template-columns: 1fr 1.4fr; }
+}
+
+/* landscape phones: shorter, wider sheet */
+@media (max-height: 480px) and (orientation: landscape) {
+  #wizardModal.v21-wizard .modal { height: 100dvh !important; max-height: 100dvh !important; border-radius: 0 !important; }
+  #wizardModal.v21-wizard .wizard-tool-grid { grid-template-columns: repeat(3, 1fr) !important; }
+  .v21-wiz-rail { padding: 10px 16px 0; }
+  #wizardModal.v21-wizard .wiz-caption { padding: 8px 2px 6px; }
+  #wizardModal.v21-wizard .wizard-footer { padding-bottom: 10px; }
+}
+
+/* ── 5 · TOUCH TARGETS (mobile dock + header) ───────────────────────────────── */
+@media (pointer: coarse) {
+  .nav-item, .sv-dock button, .otb-btn, .credit-btn, .pack-mini,
+  .stat-card-sidebar, .modal-close, .dh-btn {
+    min-height: 44px; -webkit-tap-highlight-color: transparent;
+  }
+  .pack-mini { min-height: 48px; }
+  /* iOS zooms any input under 16px — keep focusables readable */
+  input, textarea, select { font-size: max(16px, 1em); }
+}
+
+/* dock: clearer active pill + safe area */
+.sv-dock, #svDock { padding-bottom: calc(6px + var(--v21-safe-b)); }
+.sv-dock button.on span, #svDock button.on span { font-weight: 800; }
+
+/* ── 6 · THEME FIXES ────────────────────────────────────────────────────────── */
+html[data-theme="light"] #wizardModal.v21-wizard .modal,
+html[data-theme="golden"] #wizardModal.v21-wizard .modal { background: #f7f9fc !important; border-color: rgba(0,0,0,.1) !important; }
+html[data-theme="light"] .v21-wiz-brand,
+html[data-theme="golden"] .v21-wiz-brand { color: #0b1020; }
+html[data-theme="light"] .v21-wiz-counter { color: #5b6480; }
+html[data-theme="light"] .v21-wiz-x { background: rgba(0,0,0,.05); border-color: rgba(0,0,0,.12); color: #0b1020; }
+html[data-theme="light"] .v21-wiz-segs i { background: rgba(0,0,0,.1); }
+html[data-theme="light"] .v21-sum-chip { background: rgba(0,0,0,.04); border-color: rgba(0,0,0,.1); color: #2b3350; }
+html[data-theme="light"] #wizardModal.v21-wizard .wizard-btn-secondary { background: #fff; border-color: rgba(0,0,0,.12); color: #0b1020; }
+html[data-theme="light"] .v21-mic { background: linear-gradient(160deg, rgba(34,211,238,.2), rgba(25,112,255,.16)); color: #0b6b86; }
+html[data-theme="light"] .v21-field.is-listening .v21-mic { color: #fff; }
+html[data-theme="light"] .v21-lang-chip { color: #0b6b86; background: rgba(34,211,238,.16); }
+
+/* ── 7 · INSTANT ASK BAR (home screen, voice-first) ─────────────────────────── */
+.v21-ask {
+  width: 100%; max-width: 620px; margin: 26px auto 6px;
+  padding: 16px 16px 13px; border-radius: 22px;
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(34,211,238,.10), transparent 55%),
+    linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+  border: 1px solid rgba(255,255,255,.10);
+  box-shadow: 0 22px 60px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.07);
+  text-align: left;
+  transition: border-color .25s, box-shadow .25s;
+}
+.v21-ask.is-listening {
+  border-color: rgba(255,90,120,.45);
+  box-shadow: 0 22px 60px rgba(0,0,0,.42), 0 0 0 4px rgba(255,90,120,.10), inset 0 1px 0 rgba(255,255,255,.07);
+}
+
+/* format chips */
+.v21-ask-chips {
+  display: flex; gap: 7px; overflow-x: auto; padding-bottom: 11px;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.v21-ask-chips::-webkit-scrollbar { display: none; }
+.v21-ask-chip {
+  flex: none; padding: 7px 13px; border-radius: 99px; cursor: pointer;
+  background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.10);
+  color: #b9c6dc; font-size: .76rem; font-weight: 650; white-space: nowrap;
+  transition: background .16s, border-color .16s, color .16s, transform .16s;
+  -webkit-tap-highlight-color: transparent;
+}
+.v21-ask-chip:active { transform: scale(.95); }
+.v21-ask-chip.on {
+  background: linear-gradient(135deg, rgba(34,211,238,.22), rgba(25,112,255,.18));
+  border-color: rgba(34,211,238,.55); color: #eafcff;
+  box-shadow: 0 0 0 1px rgba(34,211,238,.25) inset, 0 6px 18px rgba(34,211,238,.15);
+}
+.v21-ask-chip-mega.on {
+  background: linear-gradient(135deg, rgba(212,175,55,.24), rgba(34,211,238,.14));
+  border-color: rgba(212,175,55,.6); color: #ffeeb8;
+}
+
+/* bar */
+.v21-ask-bar { display: flex; align-items: flex-end; gap: 8px; }
+.v21-ask-bar textarea {
+  flex: 1 1 auto; min-width: 0; min-height: 52px; max-height: 132px;
+  resize: none; overflow-y: auto; padding: 15px 16px;
+  border-radius: 15px; line-height: 1.45;
+  background: rgba(8,13,22,.72); border: 1px solid rgba(255,255,255,.10);
+  color: var(--v21-ink); font-size: 1rem; font-family: inherit;
+  transition: border-color .18s, box-shadow .18s;
+}
+.v21-ask-bar textarea::placeholder { color: rgba(234,242,255,.38); }
+.v21-ask-bar textarea:focus {
+  outline: none; border-color: rgba(34,211,238,.5);
+  box-shadow: 0 0 0 3px rgba(34,211,238,.13);
+}
+.v21-ask.is-listening .v21-ask-bar textarea {
+  border-color: rgba(255,90,120,.4); box-shadow: 0 0 0 3px rgba(255,90,120,.10);
+}
+
+.v21-ask-mic { width: 52px; height: 52px; flex: none; }
+
+.v21-ask-go {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 52px; padding: 0 20px; border-radius: 15px; cursor: pointer; border: 0;
+  background: linear-gradient(135deg, var(--v21-cyan), var(--v21-blue));
+  color: #fff; font-size: .92rem; font-weight: 800; letter-spacing: .01em;
+  box-shadow: 0 12px 28px rgba(25,112,255,.34), inset 0 1px 0 rgba(255,255,255,.28);
+  transition: transform .16s, filter .16s;
+  -webkit-tap-highlight-color: transparent;
+}
+.v21-ask-go:hover { filter: brightness(1.07); }
+.v21-ask-go:active { transform: scale(.97); }
+.v21-ask-go svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+
+.v21-ask-hint {
+  display: flex; align-items: center; gap: 7px; margin-top: 10px;
+  font-size: .68rem; color: rgba(234,242,255,.44); line-height: 1.5;
+}
+.v21-ask-dot {
+  width: 6px; height: 6px; flex: none; border-radius: 50%;
+  background: #3ddc97; box-shadow: 0 0 8px rgba(61,220,151,.8);
+}
+
+/* ── phones ─────────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .v21-ask { margin: 18px auto 4px; padding: 13px 13px 11px; border-radius: 19px; }
+  .v21-ask-go { padding: 0 15px; height: 50px; }
+  .v21-ask-go-lbl { display: none; }              /* icon-only → more room to type */
+  .v21-ask-go { width: 50px; padding: 0; }
+  .v21-ask-mic { width: 50px; height: 50px; }
+  .v21-ask-bar textarea { font-size: 16px; min-height: 50px; padding: 13px 14px; }
+  .v21-ask-hint { font-size: .63rem; }
+}
+
+/* landscape phones — keep it to one tight row */
+@media (max-height: 460px) and (orientation: landscape) {
+  .v21-ask { margin: 10px auto 2px; padding: 10px 12px; }
+  .v21-ask-chips { padding-bottom: 8px; }
+  .v21-ask-hint { display: none; }
+  .v21-ask-bar textarea { min-height: 44px; padding: 10px 13px; }
+  .v21-ask-go, .v21-ask-mic { height: 44px; width: 44px; }
+}
+
+/* light theme */
+html[data-theme="light"] .v21-ask,
+html[data-theme="golden"] .v21-ask {
+  background: linear-gradient(180deg, #ffffff, #f4f7fc);
+  border-color: rgba(10,20,40,.10);
+  box-shadow: 0 18px 44px rgba(12,25,50,.10), inset 0 1px 0 #fff;
+}
+html[data-theme="light"] .v21-ask-chip { background: #fff; border-color: rgba(10,20,40,.12); color: #44506b; }
+html[data-theme="light"] .v21-ask-chip.on { color: #0a3550; }
+html[data-theme="light"] .v21-ask-bar textarea { background: #fff; border-color: rgba(10,20,40,.14); color: #10182b; }
+html[data-theme="light"] .v21-ask-hint { color: #6a7488; }
+html[data-theme="light"] .v21-ask-go { color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .v21-ask, .v21-ask-chip, .v21-ask-go, .v21-ask-bar textarea { transition: none !important; }
+}
+
+
+/* ── 8 · PHONE POLISH ─────────────────────────────────────────────────────────
+   Two real bugs fixed here:
+   (a) Font Awesome comes from a CDN that dashboard.html never loads, so every
+       <i class="fas fa-…"> renders as a tofu box on the live site.
+       We colour the box cyan (looks intentional) and swap the common glyphs
+       for Unicode characters that need no network.
+   (b) The home screen was 823px tall on a 390px-tall landscape phone, so the
+       new Ask bar sat below the fold while the shortcut hints (useless on a
+       touch device) ate the space.                                           */
+
+/* (a) fallback only — active when Font Awesome is unreachable.
+       v21-ask.js sets html.sv-no-fa after checking the webfont.            */
+html.sv-no-fa i.fas, html.sv-no-fa i.far, html.sv-no-fa i.fab, html.sv-no-fa i.fa {
+  display: inline-block; text-align: center; min-width: 1em;
+  color: var(--v21-cyan); font-style: normal; line-height: 1;
+}
+html.sv-no-fa i.fas::before, html.sv-no-fa i.far::before, html.sv-no-fa i.fa::before {
+  content: "\25CF"; font-size: .62em; opacity: .9;
+  vertical-align: .12em; letter-spacing: 0;
+}
+
+/* real glyphs for the icons that face the user most */
+html.sv-no-fa .fa-magic::before { content: "\2728" }
+html.sv-no-fa .fa-bolt::before, html.sv-no-fa .fa-bolt-lightning::before { content: "\26A1" }
+html.sv-no-fa .fa-crown::before { content: "\265B" }
+html.sv-no-fa .fa-book-open::before { content: "\1F4D6" }
+html.sv-no-fa .fa-layer-group::before, html.sv-no-fa .fa-clone::before { content: "\1F0CF" }
+html.sv-no-fa .fa-question-circle::before, html.sv-no-fa .fa-circle-question::before { content: "\2753" }
+html.sv-no-fa .fa-align-left::before { content: "\1F4C4" }
+html.sv-no-fa .fa-project-diagram::before, html.sv-no-fa .fa-diagram-project::before { content: "\1F5FA" }
+html.sv-no-fa .fa-microphone::before { content: "\1F3A4" }
+html.sv-no-fa .fa-check-circle::before, html.sv-no-fa .fa-circle-check::before { content: "\2714" }
+html.sv-no-fa .fa-times-circle::before { content: "\2716" }
+html.sv-no-fa .fa-times::before { content: "\2715" }
+html.sv-no-fa .fa-exclamation-circle::before, html.sv-no-fa .fa-circle-exclamation::before { content: "\26A0" }
+html.sv-no-fa .fa-lightbulb::before { content: "\1F4A1" }
+html.sv-no-fa .fa-star::before { content: "\2605" }
+html.sv-no-fa .fa-history::before { content: "\1F553" }
+html.sv-no-fa .fa-clock::before, html.sv-no-fa .fa-regular.fa-clock::before, html.sv-no-fa .far.fa-clock::before { content: "\23F1" }
+html.sv-no-fa .fa-fire::before, html.sv-no-fa .fa-fire-flame-curved::before { content: "\1F525" }
+html.sv-no-fa .fa-download::before { content: "\2B07" }
+html.sv-no-fa .fa-copy::before { content: "\29C9" }
+html.sv-no-fa .fa-trash-alt::before, html.sv-no-fa .fa-trash-can::before { content: "\1F5D1" }
+html.sv-no-fa .fa-share-alt::before, html.sv-no-fa .fa-share-nodes::before { content: "\2197" }
+html.sv-no-fa .fa-file-pdf::before { content: "\1F4D5" }
+html.sv-no-fa .fa-user-graduate::before { content: "\1F393" }
+html.sv-no-fa .fa-graduation-cap::before { content: "\1F393" }
+html.sv-no-fa .fa-globe::before { content: "\1F310" }
+html.sv-no-fa .fa-chart-line::before { content: "\1F4C8" }
+html.sv-no-fa .fa-book::before { content: "\1F4D6" }
+html.sv-no-fa .fa-flag::before { content: "\1F3C1" }
+html.sv-no-fa .fa-smile::before { content: "\1F642" }
+html.sv-no-fa .fa-list-check::before { content: "\2705" }
+html.sv-no-fa .fa-clipboard-check::before { content: "\1F4CB" }
+html.sv-no-fa .fa-eye::before { content: "\1F441" }
+html.sv-no-fa .fa-pen-fancy::before { content: "\270D" }
+html.sv-no-fa .fa-pencil-alt::before, html.sv-no-fa .fa-pencil::before { content: "\270E" }
+html.sv-no-fa .fa-rocket::before { content: "\1F680" }
+html.sv-no-fa .fa-stop-circle::before { content: "\23F9" }
+html.sv-no-fa .fa-expand-alt::before { content: "\26F6" }
+html.sv-no-fa .fa-arrow-up::before { content: "\2191" }
+html.sv-no-fa .fa-arrow-right::before { content: "\2192" }
+html.sv-no-fa .fa-arrow-left::before { content: "\2190" }
+html.sv-no-fa .fa-save::before, html.sv-no-fa .fa-floppy-disk::before { content: "\1F4BE" }
+html.sv-no-fa .fa-star-of-life::before { content: "\2699" }
+html.sv-no-fa .fa-cogs::before, html.sv-no-fa .fa-gears::before { content: "\2699" }
+html.sv-no-fa .fa-sign-out-alt::before { content: "\21A9" }
+html.sv-no-fa .fa-user::before { content: "\1F464" }
+html.sv-no-fa .fa-credit-card::before { content: "\1F4B3" }
+html.sv-no-fa .fa-shield-alt::before { content: "\1F6E1" }
+html.sv-no-fa .fa-sync-alt::before { content: "\21BB" }
+html.sv-no-fa .fa-search::before { content: "\1F50D" }
+html.sv-no-fa .fa-plus::before { content: "\002B" }
+
+
+/* (b) home screen order + density on phones
+   style.css pins these with `html body #emptyState…!important`, so we have to
+   match that specificity or the old spacing wins no matter the order.        */
+@media (max-width: 1024px) {
+  html body #emptyState.empty-state {
+    padding: 10px 14px calc(92px + var(--v21-safe-b)) !important;
+    gap: 8px !important;
+    display: flex !important; flex-direction: column !important;
+  }
+  html body #emptyState .es-kicker { order: 1; font-size: .6rem !important; letter-spacing: .14em !important; }
+  html body #emptyState .es-title  { order: 2; font-size: clamp(1.15rem, 4.6vw, 1.7rem) !important; margin: 0 !important; }
+  html body #emptyState .es-sub    { order: 3; display: none !important; }
+  html body #emptyState #v21Ask    { order: 4; }
+  html body #emptyState .es-cta-row     { order: 5; }
+  html body #emptyState .es-credit-line { order: 6; }
+  html body #emptyState .es-features    { order: 7; }
+  html body #emptyState .es-shortcuts   { order: 9; display: none !important; }
+  html body #emptyState .feature-detail-panel { order: 10; }
+  .v21-ask { margin: 4px auto 10px !important; }
+}
+
+/* landscape phone: everything the player needs, one screen, no scrolling */
+@media (max-height: 520px) and (orientation: landscape) {
+  html body #emptyState.empty-state {
+    padding: 4px 16px calc(74px + var(--v21-safe-b)) !important;
+    gap: 4px !important;
+    justify-content: flex-start !important;
+  }
+  html body #emptyState .es-kicker { display: none !important; }
+  html body #emptyState .es-title  { font-size: 1rem !important; margin: 0 0 6px !important; min-height: 0 !important; padding: 0 !important; }
+  html body #emptyState .es-title strong,
+  html body #emptyState #esHello {
+    font-size: 1.16rem !important; line-height: 1.25 !important;
+    display: inline !important; letter-spacing: -.01em !important;
+  }
+  html body #emptyState .es-cta-row,
+  html body #emptyState .es-credit-line,
+  html body #emptyState .es-features,
+  html body #emptyState .es-shortcuts { display: none !important; }
+  .v21-ask { margin: 0 auto 6px !important; padding: 9px 11px 8px !important; }
+  .v21-ask-chips { padding-bottom: 6px; }
+  .v21-ask-bar textarea { min-height: 44px; padding: 10px 13px; }
+  .v21-ask-go, .v21-ask-mic { height: 44px; }
+  .v21-ask-go { width: 44px; padding: 0; }
+  .v21-ask-go-lbl { display: none; }
+  .v21-ask-hint { display: none; }
+  .dash-mini-footer { display: none !important; }
+  .dash-hdr { height: 50px !important; min-height: 50px !important; }
+  html body #outArea, html body .out-area { padding-bottom: calc(72px + var(--v21-safe-b)) !important; }
+}
+
+/* header logo: clogo.png is a 1024px square — fit it to the mark box */
+.dh-mark { overflow: hidden; }
+.dh-mark img.brand-logo-img,
+.brand-logo-img {
+  width: 100%; height: 100%; object-fit: contain; display: block;
+  border-radius: inherit;
+}
+.dh-mark .brand-logo-img { transform: scale(1.06); }
+.about-logo .brand-logo-img, html.sv-no-fa .welcome-logo .brand-logo-img { border-radius: 14px; }
+
+/* bigger, clearer dock labels on phones */
+@media (max-width: 1024px) {
+  #svDock { z-index: 11000; }
+  #svDock button svg { width: 22px; height: 22px; }
+  #svDock button span { font-size: .62rem; letter-spacing: .02em; }
+}
+
+/* header buttons keep a meaningful glyph */
+#themeBtn i::before        { content: "\25D0" }   /* ◐ theme      */
+#settingsBtn i::before     { content: "\2699" }   /* ⚙ settings   */
+#wizardHeaderBtn i::before { content: "\2728" }   /* ✨ wizard     */
+#megaHeaderBtn i::before   { content: "\26A1" }   /* ⚡ bundle     */
+#sbToggle i::before        { content: "\2261" }   /* ≡ menu       */
+
+/* the dock is a fixed bar — a stale sv-modal-open class must never hide it   */
+body.sv-modal-open #svDock:not([hidden]) {
+  opacity: 1 !important; pointer-events: auto !important; transform: none !important;
+}
+
+
+/* ── 9 · MIC REACHABILITY ────────────────────────────────────────────────────
+   On a 390px-tall landscape phone the field's bottom edge is below the fold,
+   which buried the mic. Float it to the field's TOP-right instead, where the
+   thumb and the eye both land first.                                       */
+@media (max-height: 560px) and (orientation: landscape) {
+  .v21-mic-cluster { top: 8px; bottom: auto; right: 8px; }
+  .v21-field textarea,
+  .v21-field .wizard-topic-input,
+  .v21-field .mega-textarea {
+    min-height: 92px !important; max-height: 150px !important;
+    padding-bottom: 14px !important; padding-right: 74px !important;
+  }
+  .v21-mic { width: 42px; height: 42px; }
+  .v21-mic svg { width: 19px; height: 19px; }
+  #wizardModal.v21-wizard .wizard-suggestions { display: none; }
+  #wizardModal.v21-wizard .wizard-file-zone { min-height: 54px; }
+  #wizardModal.v21-wizard .wizard-char-count { margin-top: 2px; }
+}
+
+/* portrait phones: mic stays bottom-right, field a little shorter */
+@media (max-width: 1024px) and (orientation: portrait) {
+  .v21-field textarea, .v21-field .wizard-topic-input { min-height: 120px !important; }
+}
+
+/* ── 10 · the Ask bar must survive a 390px portrait width ─────────────────── */
+.v21-ask-bar textarea { min-width: 120px; }
+@media (max-width: 480px) and (orientation: portrait) {
+  .v21-ask { padding: 12px 12px 10px; }
+  .v21-ask-bar { gap: 6px; }
+  .v21-ask-bar textarea { flex: 1 1 auto; min-width: 0; height: 50px; min-height: 50px; max-height: 96px;
+    padding: 14px 12px; font-size: 15px; }
+  .v21-ask-mic, .v21-ask-go { width: 44px; height: 44px; flex: 0 0 44px; }
+  .v21-ask-bar { align-items: center; }
+  .v21-ask-chips { gap: 6px; }
+  .v21-ask-chip { padding: 6px 11px; font-size: .74rem; }
+  .v21-ask-hint { display: none; }
+}
+
+/* v2.1 · dock uses emoji glyphs now that the inline SVGs are gone */
+.dock-emoji { font-size: 20px; line-height: 1; display: block; margin-bottom: 3px; color: #cfe9ff; }
+#svDock button.on .dock-emoji { color: #22d3ee; text-shadow: 0 0 12px rgba(34,211,238,.6); }
+@media (max-width: 1024px) {
+  #svDock button .dock-emoji { font-size: 21px; }
+  #svDock button span:not(.dock-emoji) { font-size: .64rem; font-weight: 650; }
+}
