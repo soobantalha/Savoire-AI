@@ -515,11 +515,6 @@ html[data-theme="light"] .empty-state,html[data-theme="light"] .es-title,html[da
 }
 </style>
 <link rel="stylesheet" href="fixes.css">
-  <meta name="theme-color" content="#05070f">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="apple-touch-icon" href="clogo.png">
-  <meta property="og:image" content="https://savoireai.vercel.app/clogo.png">
 </head>
 <body>
 <button class="mobile-menu-btn" onclick="document.querySelector('.sidebar, .left-panel, #leftPanel')?.classList.toggle('open'); document.querySelector('#leftPanel')?.classList.toggle('mobile-open')">
@@ -598,6 +593,7 @@ html[data-theme="light"] .empty-state,html[data-theme="light"] .es-title,html[da
         </div>
         <div class="pack-mini-note">30-day packs · Razorpay UPI</div>
       </div>
+
       <div class="stats-grid-sidebar" id="sidebarStats" style="flex:0 0 auto;position:relative">
         <button type="button" class="stat-card-sidebar sc-fire">
           <div class="stat-label-sidebar">Streak</div>
@@ -732,7 +728,7 @@ html[data-theme="light"] .empty-state,html[data-theme="light"] .es-title,html[da
             </div>
             <div class="dh-text">
               <span class="dh-name">Savoiré <span class="dh-name-ai">AI</span></span>
-              <span class="dh-ver">v2.1</span>
+              <span class="dh-ver">v2.0</span>
             </div>
           </div>
           <button type="button" class="dh-days" id="daysLeftChip" title="Plan details">
@@ -849,31 +845,6 @@ html[data-theme="light"] .empty-state,html[data-theme="light"] .es-title,html[da
           <div class="es-kicker">Savoiré AI · study workspace</div>
           <div class="es-title"><strong id="esHello">What are you studying today?</strong></div>
           <div class="es-sub">Open the wizard — notes, flashcards, quiz, summary or mind map.</div>
-
-          <!-- v2.1 · INSTANT ASK BAR (voice-first) -->
-          <div class="v21-ask" id="v21Ask">
-            <div class="v21-ask-chips" role="radiogroup" aria-label="Choose output format">
-              <button type="button" class="v21-ask-chip on" data-tool="notes" role="radio" aria-checked="true">📘 Notes</button>
-              <button type="button" class="v21-ask-chip" data-tool="flashcards" role="radio" aria-checked="false">🃏 Cards</button>
-              <button type="button" class="v21-ask-chip" data-tool="quiz" role="radio" aria-checked="false">❓ Quiz</button>
-              <button type="button" class="v21-ask-chip" data-tool="summary" role="radio" aria-checked="false">📄 Summary</button>
-              <button type="button" class="v21-ask-chip" data-tool="mindmap" role="radio" aria-checked="false">🗺 Map</button>
-              <button type="button" class="v21-ask-chip v21-ask-chip-mega" data-tool="all" role="radio" aria-checked="false">⚡ Mega</button>
-            </div>
-            <div class="v21-ask-bar">
-              <textarea id="v21AskInput" rows="1" maxlength="4000"
-                placeholder="Type a topic — or tap the mic and just speak…"
-                aria-label="Study topic"></textarea>
-              <button type="button" class="v21-ask-go" id="v21AskGo" aria-label="Generate now">
-                <span class="v21-ask-go-lbl">Generate</span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg>
-              </button>
-            </div>
-            <div class="v21-ask-hint">
-              <span class="v21-ask-dot"></span>
-              Speak in Hindi, Urdu, Arabic, English + 18 more · mic uses your device's speech engine
-            </div>
-          </div>
 
           <div class="es-cta-row" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
             <button class="empty-wizard-btn" id="emptyWizardBtn">
@@ -1662,23 +1633,23 @@ try {
   <nav class="sv-dock" id="svDock" aria-label="Mobile tab bar">
     <span class="sv-dock-orb" id="svDockPill" aria-hidden="true"></span>
     <button type="button" data-dock="menu" onclick="document.getElementById('sbToggle')?.click();window._svDockGo&&window._svDockGo('menu')">
-      <span class="dock-emoji" aria-hidden="true">☰</span>
+      <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>
       <span>Menu</span>
     </button>
     <button type="button" data-dock="create" onclick="event.preventDefault();if(window._app){window._app._openWizard();}window._svDockGo&&window._svDockGo('create')">
-      <span class="dock-emoji" aria-hidden="true">✨</span>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 8.2v7.6M8.2 12h7.6"/></svg>
       <span>Create</span>
     </button>
     <button type="button" data-dock="bundle" onclick="event.preventDefault();if(window._app){window._app._openMega();}window._svDockGo&&window._svDockGo('bundle')">
-      <span class="dock-emoji" aria-hidden="true">⚡</span>
+      <svg viewBox="0 0 24 24"><path d="M4.5 8.2 12 4.6l7.5 3.6L12 11.8 4.5 8.2z"/><path d="M4.5 12.2 12 15.8l7.5-3.6"/><path d="M4.5 16.2 12 19.8l7.5-3.6"/></svg>
       <span>Bundle</span>
     </button>
     <button type="button" data-dock="credits" onclick="event.preventDefault();window.openBuyCreditsModal&&window.openBuyCreditsModal();window._svDockGo&&window._svDockGo('credits')">
-      <span class="dock-emoji" aria-hidden="true">💳</span>
+      <svg viewBox="0 0 24 24"><rect x="3.6" y="6.4" width="16.8" height="11.2" rx="2.4"/><path d="M3.6 10.2h16.8"/><circle cx="16.2" cy="14.2" r="1.15"/></svg>
       <span>Credits</span>
     </button>
     <button type="button" data-dock="theme" onclick="event.preventDefault();if(window._app){window._app._toggleTheme();}window._svDockGo&&window._svDockGo('theme')">
-      <span class="dock-emoji" aria-hidden="true">◐</span>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 3.8v16.4"/><path d="M12 3.8a8.2 8.2 0 0 0 0 16.4"/></svg>
       <span>Theme</span>
     </button>
   </nav>
